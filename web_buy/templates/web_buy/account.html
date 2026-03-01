@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoCart • Account</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="{% url 'home' %}">
+        <div class="brand-badge"></div>NeoCart
+      </a>
+      <div class="navlinks">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'products' %}">Products</a>
+        <a href="{% url 'account' %}">Account</a>
+      </div>
+      <div class="nav-actions">
+        <a class="cart-chip" href="{% url 'cart' %}">
+          Cart <span class="badge">{{ cart_count|default:0 }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    {% if user.is_authenticated %}
+
+      <!-- Profile Card -->
+      <div class="glass" style="padding:20px; max-width:500px; margin:auto">
+        <h2>My Account</h2>
+        <p class="muted">Welcome back 👋</p>
+
+        <div style="margin-top:16px">
+          <p><strong>Username:</strong> {{ user.username }}</p>
+          <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+        </div>
+
+        <hr>
+
+        <div style="display:flex; gap:10px; margin-top:12px">
+          <a href="" class="btn btn-outline">My Orders</a>
+
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-danger">Logout</button>
+          </form>
+        </div>
+      </div>
+
+    {% else %}
+
+      <!-- Login / Register -->
+      <div class="glass" style="padding:20px; max-width:420px; margin:auto">
+        <h2>Account</h2>
+        <p class="muted">Login or create an account</p>
+
+        <div style="margin-top:16px">
+          <a href="{% url 'login' %}" class="btn" style="width:100%">Login</a>
+          <a href="{% url 'register' %}" class="btn btn-outline" style="width:100%; margin-top:8px">
+            Create Account
+          </a>
+        </div>
+      </div>
+
+    {% endif %}
+
+    <div class="footer">© NeoCart • Account</div>
+  </div>
+
+</body>
+</html>

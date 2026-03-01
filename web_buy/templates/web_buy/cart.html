@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoCart • Cart</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="{% url 'home' %}">
+        <div class="brand-badge"></div>NeoCart
+      </a>
+      <div class="navlinks">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'products' %}">Products</a>
+        <a href="{% url 'account' %}">Account</a>
+      </div>
+      <div class="nav-actions">
+        <a class="cart-chip" href="{% url 'cart' %}">
+          Cart <span class="badge">{{ items|length }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Your Cart</h2>
+      <p>Review items before checkout</p>
+    </div>
+
+    {% if items %}
+      <div class="glass" style="padding:16px">
+
+        {% for it in items %}
+          <div class="cart-item" style="display:flex; gap:16px; margin-bottom:16px">
+
+            <img
+              src="{{ it.product.image_url|default:'https://via.placeholder.com/120' }}"
+              alt="{{ it.product.name }}"
+              style="width:120px; border-radius:12px"
+            >
+
+            <div style="flex:1">
+              <h3>{{ it.product.name }}</h3>
+              <p class="muted">₹{{ it.product.price }} each</p>
+
+              <!-- Update qty -->
+              <form
+                method="post"
+                action="{% url 'cart_update' it.product.id %}"
+                style="display:flex; gap:8px; margin-top:8px"
+              >
+                {% csrf_token %}
+                <input
+                  type="number"
+                  name="qty"
+                  value="{{ it.qty }}"
+                  min="1"
+                  class="input"
+                  style="width:80px"
+                >
+                <button class="btn btn-outline">Update</button>
+              </form>
+
+              <!-- Remove -->
+              <form
+                method="post"
+                action="{% url 'cart_remove' it.product.id %}"
+                style="margin-top:6px"
+              >
+                {% csrf_token %}
+                <button class="btn btn-danger btn-sm">Remove</button>
+              </form>
+            </div>
+
+            <div style="font-weight:600">
+              ₹{{ it.line_total }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Totals -->
+      <div class="glass" style="padding:16px; margin-top:16px">
+        <div class="row">
+          <div class="col">Subtotal</div>
+          <div class="col" style="text-align:right">₹{{ totals.subtotal }}</div>
+        </div>
+        <div class="row">
+          <div class="col">Shipping</div>
+          <div class="col" style="text-align:right">₹{{ totals.shipping }}</div>
+        </div>
+        <div class="row">
+          <div class="col">GST (5%)</div>
+          <div class="col" style="text-align:right">₹{{ totals.gst }}</div>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col"><strong>Total</strong></div>
+          <div class="col" style="text-align:right"><strong>₹{{ totals.total }}</strong></div>
+        </div>
+
+        <a
+          href="{% url 'checkout' %}"
+          class="btn"
+          style="width:100%; margin-top:12px; text-align:center"
+        >
+          Proceed to Checkout
+        </a>
+      </div>
+
+    {% else %}
+      <div class="glass" style="padding:16px; text-align:center">
+        <p>Your cart is empty.</p>
+        <a href="{% url 'products' %}" class="btn">Shop Now</a>
+      </div>
+    {% endif %}
+
+    <div class="footer">© NeoCart • Cart</div>
+  </div>
+
+</body>
+</html>

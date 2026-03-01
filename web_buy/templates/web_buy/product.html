@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoCart • Product</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><div class="brand-badge"></div>NeoCart</a>
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="account.html">Account</a>
+      </div>
+      <div class="nav-actions">
+        <a class="cart-chip" href="cart.html">Cart <span class="badge" data-cart-count>0</span></a>
+        <div data-auth-area style="display:flex; gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="productDetail"></div>
+    <div class="footer">© NeoCart UI • Product</div>
+  </div>
+
+  <script src="{% static 'assets/js/app.js' %}"></script>
+</body>
+</html>

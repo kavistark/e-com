@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoCart • Checkout</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><div class="brand-badge"></div>NeoCart</a>
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="account.html">Account</a>
+      </div>
+      <div class="nav-actions">
+        <a class="cart-chip" href="cart.html">Cart <span class="badge" data-cart-count>0</span></a>
+        <div data-auth-area style="display:flex; gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col glass" style="padding:16px">
+        <div class="section-title">
+          <h2>Checkout</h2>
+          <p>Shipping + payment</p>
+        </div>
+
+        <form id="checkoutForm">
+          <div class="form-row">
+            <div>
+              <label>Full Name *</label>
+              <input id="shipName" class="input" placeholder="Your name" required>
+            </div>
+            <div>
+              <label>Phone *</label>
+              <input id="shipPhone" class="input" placeholder="10-digit number" required>
+            </div>
+          </div>
+
+          <label>Address *</label>
+          <textarea id="shipAddress" class="input" rows="3" placeholder="House no, street, area" required></textarea>
+
+          <label>City *</label>
+          <input id="shipCity" class="input" placeholder="City" required>
+
+          <hr class="sep">
+
+          <div class="section-title" style="margin-top:0">
+            <h2>Payment</h2>
+            <p>Select method</p>
+          </div>
+
+          <div class="card">
+            <label style="display:flex; align-items:center; gap:10px; margin:0">
+              <input type="radio" name="paymethod" value="COD" checked>
+              <span>Cash on Delivery (COD)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:10px; margin-top:10px">
+              <input type="radio" name="paymethod" value="UPI">
+              <span>UPI</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:10px; margin-top:10px">
+              <input type="radio" name="paymethod" value="Card">
+              <span>Card</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:14px">
+            <a class="btn btn-outline" href="cart.html" style="flex:1; text-align:center">Back to Cart</a>
+            <button class="btn" type="submit" style="flex:1">Place Order</button>
+          </div>
+
+          <div id="toastHost"></div>
+        </form>
+      </div>
+
+      <div class="col glass" style="padding:16px; max-width:420px">
+        <div class="section-title">
+          <h2>Order Summary</h2>
+          <p>Payable amount</p>
+        </div>
+        <div class="card" id="checkoutSummary"></div>
+        <p class="note" style="margin-top:12px">
+          Note: This is a UI demo. For real payments, integrate a payment gateway backend.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">© NeoCart UI • Checkout</div>
+  </div>
+
+  <script src="{% static 'assets/js/app.js' %}"></script>
+</body>
+</html>

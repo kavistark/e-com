@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoCart • Login</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="{% url 'home' %}">
+        <div class="brand-badge"></div>NeoCart
+      </a>
+      <div class="navlinks">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'products' %}">Products</a>
+      </div>
+      <div class="nav-actions">
+        <a class="cart-chip" href="{% url 'cart' %}">
+          Cart <span class="badge">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-wrap">
+    <div class="auth-card glass">
+
+      <div class="auth-side">
+        <h2>Welcome back</h2>
+        <p>Login to view your profile and order history.</p>
+        <div class="pills" style="margin-top:16px">
+          <div class="pill">Secure UI</div>
+          <div class="pill">Modern design</div>
+          <div class="pill">Fast checkout</div>
+        </div>
+      </div>
+
+      <div class="auth-form">
+        <div class="section-title" style="margin-top:0">
+          <h2>Login</h2>
+          <p>Access your account</p>
+        </div>
+
+        <!-- Django messages -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert {{ message.tags }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <!-- Django Login Form -->
+        <form method="POST">
+          {% csrf_token %}
+
+          <label>Username *</label>
+          <input
+            type="text"
+            name="username"
+            class="input"
+            placeholder="Enter your username"
+            required
+          >
+
+          <label>Password *</label>
+          <input
+            type="password"
+            name="password"
+            class="input"
+            placeholder="••••••••"
+            required
+          >
+
+          <button class="btn" type="submit" style="width:100%; margin-top:14px">
+            Login
+          </button>
+
+          <p class="note" style="margin-top:12px">
+            Don’t have an account?
+            <a href="{% url 'register' %}" style="text-decoration:underline">
+              Create one
+            </a>
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoCart • Home</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="{% url 'home' %}">
+        <div class="brand-badge"></div>
+        NeoCart
+      </a>
+
+      <div class="navlinks">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'products' %}">Products</a>
+
+        {% if user.is_authenticated %}
+          <a href="{% url 'account' %}">Account</a>
+        {% endif %}
+      </div>
+
+      <div class="nav-actions">
+        <a class="cart-chip" href="{% url 'cart' %}">
+          Cart <span class="badge">0</span>
+        </a>
+
+        {% if user.is_authenticated %}
+          <a class="btn btn-outline" href="{% url 'logout' %}">Logout</a>
+        {% else %}
+          <a class="btn btn-outline" href="{% url 'login' %}">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="container">
+    <div class="hero glass">
+      <div>
+        <h1>Premium products. Clean UI. Fast checkout.</h1>
+        <p>
+          NeoCart is a modern Django-powered e-commerce application.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px">
+          <a class="btn" href="{% url 'products' %}">Shop Products</a>
+
+          {% if not user.is_authenticated %}
+            <a class="btn btn-outline" href="{% url 'register' %}">
+              Create Account
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="pills">
+          <div class="pill">Django backend</div>
+          <div class="pill">Secure auth</div>
+          <div class="pill">Session cart</div>
+          <div class="pill">Order history</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="kpi">
+          <div class="badge">⚡</div>
+          <div><strong>Fast UI</strong><span>Optimized templates</span></div>
+        </div>
+        <div class="kpi">
+          <div class="badge">🛒</div>
+          <div><strong>Smart cart</strong><span>Session based</span></div>
+        </div>
+        <div class="kpi">
+          <div class="badge">🔐</div>
+          <div><strong>Secure auth</strong><span>Django auth</span></div>
+        </div>
+        <div class="kpi">
+          <div class="badge">📦</div>
+          <div><strong>Orders</strong><span>Saved in DB</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured products -->
+    <div class="section-title">
+      <h2>Featured</h2>
+      <p>Top picks for you</p>
+    </div>
+
+    <div class="grid">
+      {% for p in featured %}
+        <div class="card glass">
+          <img src="{{ p.image_url }}" alt="{{ p.name }}" style="width:100%; border-radius:10px">
+          <h3>{{ p.name }}</h3>
+          <p class="small">{{ p.category }}</p>
+          <strong>₹{{ p.price }}</strong>
+
+          <a class="btn" href="{% url 'product_detail' p.slug %}" style="margin-top:10px">
+            View
+          </a>
+        </div>
+      {% empty %}
+        <p>No featured products yet.</p>
+      {% endfor %}
+    </div>
+
+    <div class="footer">
+      © NeoCart • Django E-Commerce
+    </div>
+  </div>
+
+</body>
+</html>
